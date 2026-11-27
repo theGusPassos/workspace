@@ -8,6 +8,16 @@ My personal Claude Code configuration, version-controlled.
 - `settings.json` — Claude Code settings + permission allowlist
 - `memory/` — persistent memory facts (`MEMORY.md` is the index)
 - `skills/` — custom skills, one directory per skill (e.g. `spec-interview`)
+- `templates/AGENTS.md` — starter agent guide for new projects (not symlinked)
+
+## New project
+
+```sh
+cp ~/projects/workspace/templates/AGENTS.md ./AGENTS.md
+printf '@AGENTS.md\n' > CLAUDE.md   # Claude Code reads CLAUDE.md; this imports AGENTS.md
+```
+
+Then fill in Project, Where things are and Commands.
 
 ## How it works
 
