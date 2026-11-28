@@ -10,7 +10,7 @@ The user invoking this is the request to commit. It is not a request to push.
 ## 1. Scope
 
 - Run `git status` and `git diff` (staged and unstaged).
-- Ship only the changes from this session's task. Don't stage untracked notes or scratch files (`feedback.md`, `review.md`, plans) or changes you didn't make. If you can't tell which changes are yours, ask.
+- Ship only the changes from this session's task. Don't stage untracked notes or scratch files or changes you didn't make. If you can't tell which changes are yours, ask.
 - If you're not on the project's default branch, say so before committing.
 
 ## 2. Rules
