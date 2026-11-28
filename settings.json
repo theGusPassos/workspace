@@ -1,10 +1,4 @@
 {
-  "model": "opus",
-  "theme": "dark",
-  "switchModelsOnFlag": true,
-  "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true
-  },
   "permissions": {
     "allow": [
       "Bash(git status:*)",
@@ -31,5 +25,29 @@
       "Bash(docker ps:*)",
       "Bash(docker logs:*)"
     ]
-  }
+  },
+  "model": "opus",
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true,
+    "unslop@heydamir": true,
+    "frontend-design@claude-plugins-official": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": false
+  },
+  "extraKnownMarketplaces": {
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    }
+  },
+  "feedbackDrafts": "off",
+  "theme": "dark",
+  "switchModelsOnFlag": true
 }
