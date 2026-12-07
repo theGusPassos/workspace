@@ -1,0 +1,7 @@
+{
+  "name": "workspace",
+  "owner": { "name": "Gus" },
+  "plugins": [
+    { "name": "learn", "source": "./plugins/learn", "description": "Study plans saved to the plan tracker." }
+  ]
+}
