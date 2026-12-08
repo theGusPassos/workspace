@@ -11,9 +11,9 @@ Find what cost time or caused rework, say whose part it was, and fix the cause. 
 
 - **No argument:** the current conversation is the source. Don't read files to rebuild it.
 - **`week` or `<N>`** (days, default 7): run
-  `python3 ~/.claude/skills/retro/messages.py <N>`
-  It prints the user's own messages, per session, oldest first. Then run
-  `git log --since="<N> days ago" --stat --oneline` and look for files changed again and again, reverts and "fix" commits.
+  `python3 ~/.claude/skills/retro/messages.py <N> [project dir]`
+  It prints the user's own messages, per session, oldest first. For another project, pass its dir (the user may name it). Then run
+  `git -C <project dir> log --since="<N> days ago" --stat --oneline` and look for files changed again and again, reverts and "fix" commits.
 - **Always** read `~/projects/workspace/corrections.md`. It holds corrections logged across all projects. An entry that repeats (here or in another project) is a pattern even if the transcripts don't show it twice.
 
 ## 2. Look for
