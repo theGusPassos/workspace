@@ -5,7 +5,8 @@
 
 ## Workflow
 
-- Non-trivial change: read the code, propose a plan, wait for OK.
+- Non-trivial change: read the code, propose a plan citing the docs and decisions it follows, wait for OK.
+- Asked to run, review or explain: don't edit code. If it needs a change to work, ask first.
 - Before saying "done": run the project's check command and show the result. If there's no way to verify, say so — don't claim it works.
 - Long answers with multiple items: one item at a time, or write to a file.
 - When I correct you, append `- <date> · <project> · <what went wrong>` to `~/projects/workspace/corrections.md` and tell me in one line ("Logged correction: …"). Don't fix the harness then; `/retro` batches fixes so one-offs don't become rules.
