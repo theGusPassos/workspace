@@ -13,23 +13,26 @@ One change → a change file that defines done → code → evaluator agent deci
 - `changes/` in `.gitignore`; add it if missing.
 
 ## 2. Change file
-Write `changes/<name>.md`, name from the user's own words. Print the path.
+Write `changes/<name>.json`, name from the user's own words. Print the path.
 
-    # Change: <name>
-    type: feature | bug
-    status: failing        <!-- evaluator only -->
+    {
+      "type": "feature | bug",
+      "description": "what to build; for a bug: what happens vs. expected",
+      "steps": ["observable step a user can run; include failure cases; for a bug: the repro, now passing"],
+      "passes": false,
+      "findings": []
+    }
 
-    ## Request             <!-- fixed after approval; for a bug: what happens vs. expected -->
-    ## Verify              <!-- fixed after approval; numbered, observable steps, include failure cases; for a bug: the repro steps, now passing -->
-    ## QA findings         <!-- evaluator only, newest first -->
+JSON because models are less likely to rewrite it than Markdown (Anthropic, "Effective harnesses for long-running agents").
+Owners: `description` and `steps` are fixed once the user approves; `passes` and `findings` are evaluator only.
 
-Ask what's unclear following spec-interview's "Per point" rules (`~/.claude/skills/spec-interview/SKILL.md`). Wait for the user's OK on Request + Verify.
+Ask what's unclear following spec-interview's "Per point" rules (`~/.claude/skills/spec-interview/SKILL.md`). Show `description` and numbered `steps` in chat for the user's OK.
 
 ## 3. Code
-Don't edit Request, Verify, status or QA findings. If a Verify step looks wrong, ask the user. Run the check command before handing off.
+Don't edit the change file. If a step looks wrong, ask the user. Run the check command before handing off.
 
 ## 4. Evaluate
 Spawn the `evaluator` agent with only the change file path; no summary of what you did. On fail, fix against the findings and re-run. After 2 fails, stop and report to the user.
 
 ## 5. Done
-On `status: pass`: show the user, commit via ship, delete the change file.
+On `"passes": true`: show the user, commit via ship, delete the change file.
