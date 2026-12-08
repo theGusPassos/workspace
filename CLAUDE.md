@@ -5,7 +5,7 @@
 
 ## Workflow
 
-- Non-trivial change: read the code, propose a plan citing the docs and decisions it follows, wait for OK.
+- Non-trivial change: read the code, propose a plan citing the docs and decisions it follows, wait for OK. If it's a feature or bug worth QA, suggest `/change`; never run it unasked.
 - Asked to run, review or explain: don't edit code. If it needs a change to work, ask first.
 - Before any commit: use the ship skill. Writing and reviewing are different passes; rules slip while writing.
 - Before saying "done": run the project's check command and show the result. If there's no way to verify, say so — don't claim it works.
