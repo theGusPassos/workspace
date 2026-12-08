@@ -10,7 +10,7 @@ One change → a change file that defines done → implementer agent codes it �
 You orchestrate: talk to the user, own `state`, spawn the agents. Don't write the code yourself.
 
 ## 1. Setup
-- `## Validate` in AGENTS.md / CLAUDE.md: how to start the app, drive it, and show evidence to the user. If missing, ask the user and add it.
+- `## Validate` in AGENTS.md / CLAUDE.md and `scripts/validate-up` / `validate-down`. If missing, build them as step 6 of the setup skill says (`~/.claude/skills/setup/SKILL.md`).
 - `changes/` in `.gitignore`; add it if missing.
 
 ## 2. Change file
@@ -35,13 +35,13 @@ Write `changes/<name>/state.json`, name from the user's own words.
 Also write `changes/<name>/implementation.md`: the approach agreed in the conversation (files, decisions, docs it follows), if any. Only the implementer reads it; keep it out of `state.json` so QA doesn't inherit the plan.
 
 ## 3. Code
-Set `state` to `implementing`. Spawn the `implementer` agent with only the change file path. If it replies blocked, set `waiting_information`, ask the user, add the answer to `implementation.md`, and spawn it again.
+Set `state` to `implementing`. Spawn the `implementer` agent with only the change file path. On a re-run, SendMessage the same implementer if it's still around (it knows the code); otherwise spawn a new one. If it replies blocked, set `waiting_information`, ask the user, add the answer to `implementation.md`, and spawn it again.
 
 ## 4. Evaluate
-Set `state` to `in_review`. Spawn the `evaluator` agent with only the change file path; no summary of the work. On fail, back to 3. After 2 fails, set `waiting_information` and report to the user.
+Set `state` to `in_review`. Run `scripts/validate-down; scripts/validate-up <part>` in the background, for the parts the steps touch; fresh each round, so QA gets the new code and clean data. Spawn a new `evaluator` each round (one that remembers the last round re-checks less) with only the change file path and the URLs; no summary of the work. On fail, back to 3. After 2 fails, set `waiting_information` and report to the user.
 
 ## 5. User check
-On pass, set `waiting_approval`: show the user each step with its evidence from the evaluator's reply, screenshots opened as `## Validate` says (default: list the paths), and each `extra` issue by id. QA passing isn't done; the user's OK is.
+On pass, set `waiting_approval`: show the user each step with its evidence from the evaluator's reply, screenshots opened as `## Validate` says (default: list the paths), and each `extra` issue by id. Leave the app running so the user can try it. QA passing isn't done; the user's OK is.
 - Each `extra`: fix → set its `source` to `user`; ignore → `wontfix`.
 - Not OK → add an issue with `source` `user`, the user's words as `finding`; back to 3.
-- OK with no `open` issues → commit via ship, delete `changes/<name>/`.
+- OK with no `open` issues → `scripts/validate-down`, commit via ship, delete `changes/<name>/`.
