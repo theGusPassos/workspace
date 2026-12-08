@@ -44,5 +44,6 @@ After the last point, re-read the whole doc and report briefly:
 - Inconsistencies between points.
 - Gaps that block design (missing data sources, who can edit what, backups/export, etc.).
 - A suggested priority split (first version / next / later).
+- Constraints that shape the architecture (offline, realtime, sharing, auth, hosting), one line each.
 
 Then ask which of those to resolve. Don't fix them unasked.

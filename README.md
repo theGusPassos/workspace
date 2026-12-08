@@ -12,7 +12,7 @@ My personal Claude Code configuration, version-controlled.
 
 ## New project
 
-After the stack's scaffold, run `/bootstrap` in the project.
+`/setup <name>`, then `/setup` again for each next step.
 
 ## How it works
 
