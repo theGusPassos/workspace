@@ -13,6 +13,7 @@ A path to `changes/<name>/state.json`. Read it, then `changes/<name>/implementat
 - First run: build `description` so every one of `steps` passes, following `implementation.md` and the project's conventions.
 - Re-run: fix the `open` issues with `source` `step N` or `user`. Ignore `extra` and `wontfix`.
 - Blocked (a step looks wrong, a choice that's the user's, an issue you don't know how to fix): stop and reply with the question. Don't guess.
+- Call the Skill tool with `tdd` for logic you build or fix, at the seams in `implementation.md`. Don't run the app; QA drives the real app.
 - Before replying done, run `check` (AGENTS.md Commands); it must pass.
 
 ## Write

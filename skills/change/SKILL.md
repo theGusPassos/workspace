@@ -32,7 +32,7 @@ Write `changes/<name>/state.json`, name from the user's own words.
         }]
     }
 
-Also write `changes/<name>/implementation.md`: the approach agreed in the conversation (files, decisions, docs it follows), if any. Only the implementer reads it; keep it out of `state.json` so QA doesn't inherit the plan.
+Also write `changes/<name>/implementation.md`: the approach agreed in the conversation (files, decisions, docs it follows), if any, and a `Seams:` line with the test seams the user agreed (propose them per the `tdd` skill), or `none` for changes with no logic. Only the implementer reads it; keep it out of `state.json` so QA doesn't inherit the plan.
 
 ## 3. Code
 Set `state` to `implementing`. Spawn the `implementer` agent with only the change file path. On a re-run, SendMessage the same implementer if it's still around (it knows the code); otherwise spawn a new one. If it replies blocked, set `waiting_information`, ask the user, add the answer to `implementation.md`, and spawn it again.
