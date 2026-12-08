@@ -9,16 +9,10 @@ My personal Claude Code configuration, version-controlled.
 - `memory/` — persistent memory facts (`MEMORY.md` is the index)
 - `skills/` — custom skills, one directory per skill (e.g. `spec-interview`)
 - `agents/` — custom subagents, one file per agent (e.g. `evaluator.md`)
-- `templates/AGENTS.md` — starter agent guide for new projects (not symlinked)
 
 ## New project
 
-```sh
-cp ~/projects/workspace/templates/AGENTS.md ./AGENTS.md
-printf '@AGENTS.md\n' > CLAUDE.md   # Claude Code reads CLAUDE.md; this imports AGENTS.md
-```
-
-Then fill in Project, Where things are and Commands.
+After the stack's scaffold, run `/bootstrap` in the project.
 
 ## How it works
 

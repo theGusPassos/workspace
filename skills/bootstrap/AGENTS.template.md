@@ -12,15 +12,18 @@ For AI coding agents. Humans: [README](README.md).
 |---|---|
 | Terms | [docs/glossary.md](docs/glossary.md) |
 | What's undecided | [docs/open-questions.md](docs/open-questions.md) |
-| Look, design tokens, the canon design | [docs/design.md](docs/design.md) |
-<!-- One row per area doc. If there's a UI, design.md links the canon mockup: built screens are compared with it. -->
+| Look, design tokens | [docs/design.md](docs/design.md) |
+<!-- One row per area doc that exists. -->
 
 ## Commands
 
 | Command | Does |
 |---|---|
-<!-- Run, test, typecheck, lint. Say which checks must pass before a task is done.
-     Plus one command per way to see it running (on a device, with clean data). -->
+<!-- Run, test, typecheck, lint, and `check`: every check, run by the pre-commit hook; must pass before a task is done. -->
+
+## Validate
+
+<!-- How QA sees it running, read by /change and the evaluator: start it with throwaway data (never the live data), drive it, what evidence to show. -->
 
 ## Conventions
 
@@ -30,7 +33,7 @@ For AI coding agents. Humans: [README](README.md).
 - **Specs are temporary.** A spec written before building is cut to its decisions once the code and tests exist.
 - **Choices you make while building** go in code and tests, not into the docs. When a choice is the user's to make, ask them; don't write it into `docs/open-questions.md` unless they ask.
 - **Use the glossary terms** exactly.
-- **A rule the user decides gets a test in the same commit.** Otherwise a rule agreed in chat drifts out of the code unnoticed.
+- **Rules go in checks first.** When a test, lint, type or hook can enforce a rule the user decides, add it in the same commit instead of writing the rule down.
 - **Don't guess open questions.** If a task depends on one in `docs/open-questions.md`, ask.
 - **Few, short comments.** Only a non-obvious why, or a link to the rule's doc. No restating the code, no history.
 - Short and concrete: bullets and tables, no filler.
