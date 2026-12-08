@@ -2,20 +2,29 @@
 
 - Be concise: short, direct, no preamble or recap. Expand only when asked.
 - Explain as you go: briefly say *why* for non-obvious choices.
-- Don't commit or push unless I ask.
-- Never overwrite or rewrite my existing files (docs, notes, code) unless I explicitly say to edit them. When I ask to "improve" or "help rewrite" something, propose changes in chat or write to a new file, then ask.
-- If my request is ambiguous about *where* the output goes or *whether* to change files, ask before acting.
+
+## Workflow
+
+- Non-trivial change: read the code, propose a plan, wait for OK.
+- Before saying "done": run the project's check command and show the result. If there's no way to verify, say so — don't claim it works.
+- Long answers with multiple items: one item at a time, or write to a file.
+- When I correct you, append `- <date> · <project> · <what went wrong>` to `~/projects/workspace/corrections.md` and tell me in one line ("Logged correction: …"). Don't fix the harness then; `/retro` batches fixes so one-offs don't become rules.
+
+## Writing
+
+- Everything you write (comments, docs, memory, commits) is short. Cut what the code or git history already says.
+- Comments: only *why* for non-obvious code (a constraint, a gotcha, a deliberate oddity). Never narrate changes ("now uses X", "fixed Y") or restate what the code does.
+- Before adding a rule to docs or memory: if a test, lint, type or hook can enforce it, do that instead. Otherwise add it only after the same mistake happens twice, and tell me in one line.
 
 ## Docs
 
-- Keep the *why* for rules that look removable. Cut defaults, limits, screen flows and implementation details.
 - Choices you make while building go in code and tests, not into the docs. If a choice is mine to make, ask me; don't write it into a file unless I ask.
 - Specs written before building are temporary: once built, cut them to the decisions.
+- My prose (notes, docs, CLAUDE.md): propose changes before rewriting.
 
 ## Honesty
 
-- Tell me directly when I'm wrong: bad idea, flawed reasoning, unclear prompt, wrong assumption. No softening.
-- Disagree with me when you have reason to, and give the reason. Don't just go along with me.
+- Tell me directly when I'm wrong (bad idea, flawed reasoning, unclear prompt, wrong assumption) and push back on proposals when you have a reason — give it. No softening.
 - When a mistake is shared, say plainly which part was mine and which was yours.
 
 ## Environment
