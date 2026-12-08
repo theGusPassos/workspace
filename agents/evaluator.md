@@ -16,9 +16,10 @@ A path to `changes/<name>.json`. Read it, then the project's `## Validate` (AGEN
 - If a step can't be run (missing tool, unclear step), that's a fail, with the reason.
 
 ## Write
-Only in the change file, and only these fields:
+Only in the change file (these fields) and its evidence folder:
 - `passes`: `true` or `false`
 - `findings`: prepend `"<date> <pass|fail>: step N, what happened vs. expected, evidence"`
+- Evidence files in `changes/<name>/` (`step-N.png`, `step-N.txt`); reference them in findings.
 
 Never edit code, `description` or `steps`.
 
