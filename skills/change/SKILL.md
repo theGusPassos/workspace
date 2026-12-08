@@ -1,40 +1,47 @@
 ---
 name: change
-description: Build one feature or bug fix with a change file and a separate QA agent. Opt-in, only when the user types /change.
-argument-hint: "[what to build or fix]"
+description: Build one feature or bug fix with a change file, an implementer agent and a separate QA agent. Use only when the user asks for it, e.g. says yes to a suggested /change.
+argument-hint: "[what to change, if we haven't discussed it]"
 ---
 
 # Change
 
-One change → a change file that defines done → code → evaluator agent decides pass/fail.
+One change → a change file that defines done → implementer agent codes it → evaluator agent checks it → user reviews.
+You orchestrate: talk to the user, own `state`, spawn the agents. Don't write the code yourself.
 
 ## 1. Setup
 - `## Validate` in AGENTS.md / CLAUDE.md: how to start the app, drive it, and show evidence to the user. If missing, ask the user and add it.
 - `changes/` in `.gitignore`; add it if missing.
 
 ## 2. Change file
-Write `changes/<name>.json`, name from the user's own words. Print the path.
+Before writing, make sure you understand the problem and the steps; ask about anything unclear. Show `description`, `why` and numbered `steps` in chat. If the change touches UI, ask whether QA should take screenshots; otherwise `screenshots` is false. Write the file after the user's OK; from then on `description`, `steps` and `screenshots` are fixed.
+
+Write `changes/<name>/state.json`, name from the user's own words.
 
     {
-      "type": "feature | bug",
+      "state": "implementing | in_review | waiting_approval | waiting_information",
       "description": "what to build; for a bug: what happens vs. expected",
+      "why": "the reason, if there is one",
       "steps": ["observable step a user can run; include failure cases; for a bug: the repro, now passing"],
-      "passes": false,
-      "findings": []
+      "screenshots": true,
+      "issues": [{
+            "id": 1,
+            "source": "step N | extra | user",
+            "finding": "",
+            "status": "open | fixed | wontfix"
+        }]
     }
 
-JSON because models are less likely to rewrite it than Markdown (Anthropic, "Effective harnesses for long-running agents").
-Owners: `description` and `steps` are fixed once the user approves; `passes` and `findings` are evaluator only, except to record the user's verdict (step 5).
-
-Ask what's unclear following spec-interview's "Per point" rules (`~/.claude/skills/spec-interview/SKILL.md`). Show `description` and numbered `steps` in chat for the user's OK.
+Also write `changes/<name>/implementation.md`: the approach agreed in the conversation (files, decisions, docs it follows), if any. Only the implementer reads it; keep it out of `state.json` so QA doesn't inherit the plan.
 
 ## 3. Code
-Don't edit the change file. If a step looks wrong, ask the user. Run the check command before handing off.
+Set `state` to `implementing`. Spawn the `implementer` agent with only the change file path. If it replies blocked, set `waiting_information`, ask the user, add the answer to `implementation.md`, and spawn it again.
 
 ## 4. Evaluate
-Spawn the `evaluator` agent with only the change file path; no summary of what you did. On fail, fix against the findings and re-run. After 2 fails, stop and report to the user.
+Set `state` to `in_review`. Spawn the `evaluator` agent with only the change file path; no summary of the work. On fail, back to 3. After 2 fails, set `waiting_information` and report to the user.
 
 ## 5. User check
-On `"passes": true`: show the user each step with its evidence from `changes/<name>/`, opened as `## Validate` says (default: list the paths). QA passing isn't done; the user's OK is.
-- OK → commit via ship, delete `changes/<name>.json` and `changes/<name>/`.
-- Not OK → add the user's words to `findings` as `"<date> user: ..."`, set `passes` to false, back to 3.
+On pass, set `waiting_approval`: show the user each step with its evidence from the evaluator's reply, screenshots opened as `## Validate` says (default: list the paths), and each `extra` issue by id. QA passing isn't done; the user's OK is.
+- Each `extra`: fix → set its `source` to `user`; ignore → `wontfix`.
+- Not OK → add an issue with `source` `user`, the user's words as `finding`; back to 3.
+- OK with no `open` issues → commit via ship, delete `changes/<name>/`.
