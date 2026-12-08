@@ -24,6 +24,15 @@
       "Bash(npm run build:*)",
       "Bash(docker ps:*)",
       "Bash(docker logs:*)"
+    ],
+    "ask": [
+      "Bash(chrome:*)",
+      "Bash(chromium:*)",
+      "Bash(google-chrome-stable:*)",
+      "Bash(google-chrome:*)",
+      "Bash(npx playwright:*)",
+      "Bash(playwright:*)",
+      "mcp__claude-in-chrome"
     ]
   },
   "model": "opus",
@@ -95,19 +104,6 @@
       "**Trusted repo**: No git repository detected at /home/gus (0 tracked files, no remotes) — there is no trusted repo to scope work to at this path; treat this location as a plain home directory, not a project checkout",
       "**Org-specific CLIs**: None configured",
       "routine under ~/projects/ prefix (per ~/.claude/CLAUDE.md: \"Projects under ~/projects\")"
-    ]
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash|mcp__claude-in-chrome__.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/ask-browser.sh"
-          }
-        ]
-      }
     ]
   }
 }
