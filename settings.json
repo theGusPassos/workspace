@@ -74,15 +74,6 @@
       }
     }
   },
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          { "type": "command", "command": "~/projects/workspace/hooks/check-on-stop.sh", "timeout": 120 }
-        ]
-      }
-    ]
-  },
   "feedbackDrafts": "off",
   "theme": "dark",
   "switchModelsOnFlag": true,
