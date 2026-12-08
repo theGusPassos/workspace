@@ -96,5 +96,18 @@
       "**Org-specific CLIs**: None configured",
       "routine under ~/projects/ prefix (per ~/.claude/CLAUDE.md: \"Projects under ~/projects\")"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__claude-in-chrome__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/ask-browser.sh"
+          }
+        ]
+      }
+    ]
   }
 }
