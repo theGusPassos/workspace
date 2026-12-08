@@ -8,6 +8,7 @@ My personal Claude Code configuration, version-controlled.
 - `settings.json` — Claude Code settings + permission allowlist
 - `memory/` — persistent memory facts (`MEMORY.md` is the index)
 - `skills/` — custom skills, one directory per skill (e.g. `spec-interview`)
+- `agents/` — custom subagents, one file per agent (e.g. `evaluator.md`)
 - `templates/AGENTS.md` — starter agent guide for new projects (not symlinked)
 
 ## New project
@@ -31,6 +32,6 @@ git clone <this-repo> ~/projects/workspace
 ~/projects/workspace/setup.sh
 ```
 
-`setup.sh` symlinks `CLAUDE.md`, `settings.json`, `memory/`, and each skill in `skills/` into `~/.claude`.
+`setup.sh` symlinks `CLAUDE.md`, `settings.json`, `memory/`, each skill in `skills/` and each agent in `agents/` into `~/.claude`.
 It's idempotent (safe to re-run) and backs up any existing real files it would
 replace. The memory target path is derived from the repo's parent directory.

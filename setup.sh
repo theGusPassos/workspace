@@ -42,4 +42,9 @@ for skill in "$REPO"/skills/*/; do
   link "${skill%/}" "$CLAUDE_DIR/skills/$(basename "$skill")"
 done
 
+for agent in "$REPO"/agents/*.md; do
+  [ -e "$agent" ] || continue
+  link "$agent" "$CLAUDE_DIR/agents/$(basename "$agent")"
+done
+
 echo "Done."
