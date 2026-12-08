@@ -14,6 +14,7 @@ Find what cost time or caused rework, say whose part it was, and fix the cause. 
   `python3 ~/.claude/skills/retro/messages.py <N>`
   It prints the user's own messages, per session, oldest first. Then run
   `git log --since="<N> days ago" --stat --oneline` and look for files changed again and again, reverts and "fix" commits.
+- **Always** read `~/projects/workspace/corrections.md`. It holds corrections logged across all projects. An entry that repeats (here or in another project) is a pattern even if the transcripts don't show it twice.
 
 ## 2. Look for
 
@@ -34,10 +35,10 @@ Plain words, short sentences. At most 5 findings, most costly first. For each:
 
 - **What happened:** one line, with evidence (a quote and its date, or a commit).
 - **Whose part:** the user's, Claude's, or both. Be direct: no softening, and don't take blame that isn't Claude's.
-- **Fix:** exactly one, and the place it goes:
+- **Fix:** exactly one, and the place it goes. Prefer the top of this list: enforced fixes can't be ignored and don't grow the docs.
+  - a test, lint, type or hook: anything a machine can check;
   - global `~/.claude/CLAUDE.md`: how the user wants to work, in every project;
   - the project's `AGENTS.md` or docs: a rule for this repo;
-  - a test: for a domain rule that drifted;
   - a memory: a fact about this project that doesn't fit the above;
   - a prompt habit for the user (nothing to write).
 
@@ -48,3 +49,5 @@ End with one question: which fixes to apply.
 ## 4. Apply
 
 Apply only the fixes the user picks. Keep each added line short and give its *why* if it looks removable. Commit only if the user's or project's rules allow it.
+
+Then remove the entries from `corrections.md` that the applied fixes cover. Leave the rest, so a later repeat still counts.
