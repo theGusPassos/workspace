@@ -1,11 +1,11 @@
 ---
 name: ship
-description: Finish a piece of work and commit it. Runs the project's checks, re-reads the diff against the project's own conventions (comments, docs, scope), fixes what breaks them, then commits in small commits. Use when the user types /ship, or says "ship it", "wrap up and commit", "commit this, following the rules".
+description: Review the diff against the project's rules (scope, comments, docs, leftovers), fix what breaks them, then commit in small commits. Use before every git commit, whether the user asked to commit or the work is done; also when the user types /ship or says "ship it".
 ---
 
 # Ship
 
-The user invoking this is the request to commit. It is not a request to push.
+Committing is allowed when the user asked for it or the project's rules say to commit as you go. Never push unless asked.
 
 ## 1. Scope
 
@@ -23,10 +23,7 @@ If the project has none, use: typecheck, lint and tests if they exist, plus the 
 
 ## 3. Checks
 
-- Run the required checks for the areas the diff touches.
-- Fix failures the change caused.
-- If a failure was there before the change, report it and leave it alone.
-- If a check still fails, stop. Don't commit; report what fails.
+Run the project's `check` command (a pre-commit hook may run it too; never bypass it). Fix failures the change caused; report ones that were already there. If it still fails, don't commit.
 
 ## 4. Self-review the diff
 
@@ -53,4 +50,4 @@ Up to 5 short lines:
 - each commit (short hash and subject);
 - the checks run, and that they passed;
 - what the self-review fixed;
-- anything not verified (for example, "not looked at on a device").
+- anything not verified (for example, "not looked at on a device"). If the project has a `## Validate` section and the diff touches what it covers, do it, or say plainly it wasn't done.
