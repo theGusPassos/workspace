@@ -1,7 +1,6 @@
 ---
 name: change
-description: Build one feature or bug fix with a change file and a separate QA agent. Opt-in, only when the user types /change.
-disable-model-invocation: true
+description: Build one feature or bug fix with a change file and a separate QA agent. Opt-in: only when the user asks for /change.
 argument-hint: "[what to build or fix]"
 ---
 
