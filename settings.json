@@ -38,7 +38,7 @@
   "model": "opus",
   "statusLine": {
     "type": "command",
-    "command": "~/projects/workspace/statusline.sh"
+    "command": "npx -y ccstatusline@latest"
   },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
