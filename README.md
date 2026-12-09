@@ -7,7 +7,7 @@ My personal Claude Code configuration, version-controlled.
 - `CLAUDE.md` — global instructions (who I am, environment, how I like Claude to work)
 - `settings.json` — Claude Code settings + permission allowlist
 - `memory/` — persistent memory facts (`MEMORY.md` is the index)
-- `skills/` — custom skills, one directory per skill (e.g. `spec-interview`)
+- `skills/` — custom skills, grouped by domain (e.g. `flow/spec-interview`)
 - `agents/` — custom subagents, one file per agent (e.g. `evaluator.md`)
 
 ## New project

@@ -37,10 +37,11 @@ link "$REPO/settings.json" "$CLAUDE_DIR/settings.json"
 link "$REPO/memory"        "$MEM_TARGET"
 
 # Skills are linked one by one: ~/.claude/skills may hold other (synced) skills.
-for skill in "$REPO"/skills/*/; do
-  [ -d "$skill" ] || continue
-  link "${skill%/}" "$CLAUDE_DIR/skills/$(basename "$skill")"
-done
+# Flat: Claude Code only finds skills/<name>/SKILL.md, so the domain folders stay in the repo.
+while IFS= read -r -d '' skill_md; do
+  skill="$(dirname "$skill_md")"
+  link "$skill" "$CLAUDE_DIR/skills/$(basename "$skill")"
+done < <(find "$REPO/skills" -name SKILL.md -print0)
 
 for agent in "$REPO"/agents/*.md; do
   [ -e "$agent" ] || continue
