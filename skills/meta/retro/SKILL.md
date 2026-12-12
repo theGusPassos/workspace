@@ -1,5 +1,6 @@
 ---
 name: retro
+disable-model-invocation: true
 description: Retrospective on how the user and Claude worked together. With no argument, reviews the current session; with "week" or a number of days, reads past session transcripts and commits for this project to find repeated patterns. Splits mistakes into the user's part and Claude's part, proposes one concrete fix each, and applies only the fixes the user picks. Use when the user types /retro or asks what went wrong, what to learn from recent sessions, or how to work better together.
 ---
 

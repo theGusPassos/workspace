@@ -1,5 +1,6 @@
 ---
 name: spec-interview
+disable-model-invocation: true
 description: Interview the user point by point about a list of features, stories or requirements for a system, to clarify behavior, edge cases and experience before a design step. Use when the user shares a brainstorm/feature list/requirements doc and wants to refine it, flesh it out, or "get it ready for design".
 argument-hint: "[path to the feature list]"
 ---

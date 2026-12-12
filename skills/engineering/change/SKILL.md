@@ -1,5 +1,6 @@
 ---
 name: change
+disable-model-invocation: true
 description: Build one feature or bug fix with a change file, an implementer agent and a separate QA agent. Use only when the user asks for it, e.g. says yes to a suggested /change.
 argument-hint: "[what to change, if we haven't discussed it]"
 ---

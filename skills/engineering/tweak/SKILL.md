@@ -1,5 +1,6 @@
 ---
 name: tweak
+disable-model-invocation: true
 description: Make a small change the user checks themselves in the running app: no change file, no QA agent. Use when the user types /tweak or says yes to a suggested /tweak.
 argument-hint: "[what to change]"
 ---

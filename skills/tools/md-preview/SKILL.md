@@ -1,5 +1,6 @@
 ---
 name: md-preview
+disable-model-invocation: true
 description: Serve a directory's Markdown files rendered as HTML in the browser (GitHub style, dark mode, mermaid, working cross-links) via a local Python server. Use when the user wants to view, preview, read or browse .md files rendered in a browser.
 argument-hint: "[directory, default: current project] [port, default: 8765]"
 ---

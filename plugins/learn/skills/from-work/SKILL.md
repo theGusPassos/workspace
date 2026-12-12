@@ -1,5 +1,6 @@
 ---
 name: from-work
+disable-model-invocation: true
 description: Turn a concept the user ran into at their job (e.g. "linkerd") into a study plan that builds up the prerequisites in order, saved in the plan tracker (~/selfhost/plan-tracker). Use when the user brings a tool, system or idea from work and wants to learn it from the ground up, or types /learn:from-work <concept>.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: plan
+disable-model-invocation: true
 description: Turn a learning request into a study plan saved in the plan tracker (~/selfhost/plan-tracker). Use when the user asks for resources to learn something, wants to learn a new topic or skill, asks for a roadmap/study plan, or says "make this a plan" about resources already discussed. For a concept the user ran into at their job, use from-work instead.
 ---
 
