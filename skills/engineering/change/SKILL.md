@@ -7,7 +7,7 @@ argument-hint: "[what to change, if we haven't discussed it]"
 
 # Change
 
-One change → a change file that defines done → implementer agent codes it → evaluator agent checks it → user reviews.
+One change → a change file that defines done → implementer agent codes it → evaluator agent checks it → reviewer agent reads the code → user reviews.
 You orchestrate: talk to the user, own `state`, spawn the agents. Don't write the code yourself.
 
 ## 1. Setup
@@ -27,7 +27,7 @@ Write `changes/<name>/state.json`, name from the user's own words.
       "screenshots": true,
       "issues": [{
             "id": 1,
-            "source": "step N | extra | user",
+            "source": "step N | extra | review | user",
             "finding": "",
             "status": "open | fixed | wontfix"
         }]
@@ -41,7 +41,10 @@ Set `state` to `implementing`. Spawn the `implementer` agent with only the chang
 ## 4. Evaluate
 Set `state` to `in_review`. Stop and start the app as `## Validate` says, in the background, for the parts the steps touch; fresh each round, so QA gets the new code and clean data. Spawn a new `evaluator` each round (one that remembers the last round re-checks less) with only the change file path and the URLs; no summary of the work. With `Seams: none`, pass `model: sonnet`: nothing subtle to judge. On fail, back to 3. After 2 fails, set `waiting_information` and report to the user.
 
-## 5. User check
-On pass, set `waiting_approval`: show the user each step with its evidence from the evaluator's reply, screenshots opened as `## Validate` says (default: list the paths), and each `extra` issue by id. Leave the app running so the user can try it. QA passing isn't done; the user's OK is.
-- Not OK, or an `extra` to fix → add or re-source it as `source` `user`, the user's words as `finding`; back to 3.
+## 5. Code review
+Once QA passes, and only if `Seams` in `implementation.md` isn't `none`: spawn the `reviewer` agent with only the change file path. Once per change, not per round: a re-run after the user's fixes doesn't review again. Add each finding to `issues` as `source` `review`, `status` `open`, the finding's line(s) as `finding`. Like `extra`, they don't fail the change; the user decides.
+
+## 6. User check
+Set `waiting_approval`: show the user each step with its evidence from the evaluator's reply, screenshots opened as `## Validate` says (default: list the paths), and each `extra` and `review` issue by id. Leave the app running so the user can try it. QA passing isn't done; the user's OK is.
+- Not OK, or an `extra` or `review` issue to fix → add or re-source it as `source` `user`, the user's words as `finding`; back to 3.
 - OK → stop the app, commit via ship, delete `changes/<name>/`.
