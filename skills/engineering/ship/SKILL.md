@@ -27,6 +27,8 @@ Run the project's `check` command (a pre-commit hook may run it too; never bypas
 
 ## 4. Self-review the diff
 
+Run `~/.claude/skills/ship/gate-check.sh`. It lists lines that weaken a check (skipped or removed test, silenced error, loosened assertion or limit, `--no-verify`, placeholder). Show the user every hit and ask, for each: keep (with the reason, in the commit body) or fix. Don't commit until they answer.
+
 Read every added line. Fix what breaks a rule:
 
 - **Comments:** only a non-obvious *why* or a link to a rule's doc. Not what the code says. No history ("instead of", "now", "fixed", "used to"). Still true for every caller.
