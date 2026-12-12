@@ -38,7 +38,7 @@
   "model": "opus",
   "statusLine": {
     "type": "command",
-    "command": "npx -y ccstatusline@latest"
+    "command": "/home/gus/.local/bin/agent-deck -p default usage statusline-wrap -- npx -y ccstatusline@latest"
   },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
@@ -104,6 +104,92 @@
       "**Trusted repo**: No git repository detected at /home/gus (0 tracked files, no remotes) — there is no trusted repo to scope work to at this path; treat this location as a plain home directory, not a project checkout",
       "**Org-specific CLIs**: None configured",
       "routine under ~/projects/ prefix (per ~/.claude/CLAUDE.md: \"Projects under ~/projects\")"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/gus/.local/bin/agent-deck hook-handler",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/gus/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENTDECK_PRETOOL_SYNC=1 /home/gus/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENTDECK_STOP_SYNC=1 /home/gus/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/gus/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/gus/.local/bin/agent-deck hook-handler",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/gus/.local/bin/agent-deck hook-handler",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/gus/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
     ]
   }
 }
