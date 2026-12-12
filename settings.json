@@ -136,6 +136,16 @@
             "command": "AGENTDECK_PRETOOL_SYNC=1 /home/gus/.local/bin/agent-deck hook-handler"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/projects/workspace/hooks/careful/check-careful.sh\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [
