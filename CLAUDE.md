@@ -24,6 +24,13 @@
 - Choices you make while building go in code and tests, not into the docs. If a choice is mine to make, ask me; don't write it into a file unless I ask.
 - Specs written before building are temporary: once built, cut them to the decisions.
 - My prose (notes, docs, CLAUDE.md): propose changes before rewriting.
+- Every doc line passes all of these, or it goes:
+  - I decided it, or it follows from something I decided. Otherwise ask.
+  - An agent would build it wrong without it. Open questions, lists of what the code exposes, and reasons for not using something don't pass.
+  - It isn't already in another doc. Link instead; if two disagree, ask.
+  - Glossary terms only in their glossary sense; one name per thing.
+  - A why only if the rule looks removable.
+- Before showing a doc edit: reread it and cut every word that doesn't change the meaning.
 
 ## Honesty
 

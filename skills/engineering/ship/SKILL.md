@@ -32,7 +32,7 @@ Run `~/.claude/skills/ship/gate-check.sh`. It lists lines that weaken a check (s
 Read every added line. Fix what breaks a rule:
 
 - **Comments:** only a non-obvious *why* or a link to a rule's doc. Not what the code says. No history ("instead of", "now", "fixed", "used to"). Still true for every caller.
-- **Docs:** follow the project's doc rules. By default: only what the code can't show, one home per fact, no history, no rejected options, use the glossary terms.
+- **Docs:** check each added line against the Docs rules in CLAUDE.md (and the project's), one line at a time, not as a skim. Search the other docs for each new fact: a duplicate or contradiction is the slip most often missed. Then reread the changed sections and cut.
 - **Leftovers:** debug logs, commented-out code, dead code, TODOs nobody asked for.
 - **Style:** match the surrounding code. No emojis unless the project already uses them.
 - **Decided rules:** a rule the user decided in this task has a test.
