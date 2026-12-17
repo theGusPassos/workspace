@@ -27,3 +27,20 @@ Logged when the user corrects Claude. `/retro` reads this, fixes repeats, and re
 - 2026-12-11 · workout-app · Sized the Android launcher icon from a mockup tile instead of the adaptive-icon safe zone; it looked smaller than other apps
 - 2026-12-11 · workout-app · changed demo seed code (seed.ts + test) on a README task; the code change was buried in a list, user approved 'fix it' without seeing it
 - 2026-12-11 · harness · explained the gate-check proposal by its mechanism instead of saying plainly what would be added; user had to ask twice
+- 2026-12-11 · workout-app · Drafted a full 5-screen Progress tab for mobile analytics; docs/analytics.md and the web-is-logbook memory say deep analytics lives on the web. Should have pushed back and proposed something small on the phone.
+- 2026-12-11 · workout-app · Beta-test QA started on a seeded server; user wanted a from-scratch first-use experience
+- 2026-12-12 · workout-app · login redesign: stacked logo over form was rejected; wanted a split layout (brand panel | form)
+- 2026-12-12 · workout-app · stopped the validate servers after shipping; user was still trying the app in Firefox — leave them running
+- 2026-12-12 · workout-app · committed most of the beta fixes without running /ship (no gate check, no line-by-line review)
+- 2026-12-13 · china · Notion: delivered new itinerary DB on its default table view with relative date grouping, not a per-day board like the user's; didn't check how it looked before handing off
+- 2026-12-14 · workout-app · Fist logo: drew finger/palm shapes behind the letters; user meant the letters themselves form the fist outline, no backing shapes
+- 2026-12-14 · workout-app · Fist logo: added accent colours to the thumb when the user wanted it monochrome
+- 2026-12-14 · dotfiles · Gave konsole launch wrappers when user only wanted the commands to run inside each terminal
+- 2026-12-15 · yata · overstated complexity of tasks with no state to argue against it
+- 2026-12-15 · yata · kept bringing up the widget after the user moved on; didn't flag that requirements still promise a widget and an offline web app
+- 2026-12-16 · yata · Asked to learn from workout-app's design, I copied its look (flat hairline lists, chips, mono figures, same fonts) instead of its process; yata came out as a Grip clone
+- 2026-12-16 · yata · Kept pushing to commit after user wanted all open points fixed first
+- 2026-12-16 · yata · Wrote restore design (seq_log, full resync) into architecture.md without proposing first; took "continue" as approval
+- 2026-12-16 · yata · Argued build-vs-buy for sync on human build time instead of verification cost
+- 2026-12-17 · workout-app · wrote a README review to review.md unasked; user wants reviews in chat
+- 2026-12-17 · workout-app · Built staging (download aside, swap) for the interrupted Replace this phone; user expected a simple 'mid-update, server unreachable, what now?' screen on reopen. I steered from the page to staging without making clear the page would be gone.
