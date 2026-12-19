@@ -44,3 +44,5 @@ Logged when the user corrects Claude. `/retro` reads this, fixes repeats, and re
 - 2026-12-16 · yata · Argued build-vs-buy for sync on human build time instead of verification cost
 - 2026-12-17 · workout-app · wrote a README review to review.md unasked; user wants reviews in chat
 - 2026-12-17 · workout-app · Built staging (download aside, swap) for the interrupted Replace this phone; user expected a simple 'mid-update, server unreachable, what now?' screen on reopen. I steered from the page to staging without making clear the page would be gone.
+- 2026-12-19 · yata · change 1 cut the hours view and List/Hours switch from Home without making clear the app would look nothing like the design; QA checked steps, not design fidelity
+- 2026-12-19 · yata · Kept driving the emulator to validate the Today UI when the user wanted to test it themselves
