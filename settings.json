@@ -1,3 +1,4 @@
+
 {
   "permissions": {
     "allow": [
@@ -6,22 +7,36 @@
       "Bash(git log:*)",
       "Bash(git show:*)",
       "Bash(git branch:*)",
-      "Bash(git stash list:*)",
+      "Bash(git add:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git ls-files:*)",
+
       "Bash(rg:*)",
       "Bash(ls:*)",
       "Bash(cat:*)",
-      "Bash(head:*)",
       "Bash(tail:*)",
-      "Bash(wc:*)",
       "Bash(tree:*)",
       "Bash(jq:*)",
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+
       "Bash(go test:*)",
       "Bash(go build:*)",
       "Bash(go vet:*)",
+      "Bash(go fmt:*)",
+
       "Bash(dotnet test:*)",
       "Bash(dotnet build:*)",
+      "Bash(dotnet format:*)",
+
       "Bash(npm test:*)",
       "Bash(npm run build:*)",
+
       "Bash(docker ps:*)",
       "Bash(docker logs:*)"
     ],
@@ -32,6 +47,9 @@
       "Bash(google-chrome:*)",
       "Bash(npx playwright:*)",
       "Bash(playwright:*)",
+      "Bash(npm install:*)",
+      "Bash(npx:*)",
+      "Bash(curl:*)",
       "mcp__claude-in-chrome"
     ],
     "blockReadsOutsideWorkingDirectories": true,
@@ -41,77 +59,35 @@
       "~/.claude"
     ]
   },
+
   "model": "opus",
+
   "statusLine": {
     "type": "command",
     "command": "/home/gus/.local/bin/agent-deck -p default usage statusline-wrap -- npx -y ccstatusline@latest"
   },
+
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
-    "unslop@heydamir": false,
-    "frontend-design@claude-plugins-official": false,
-    "ui-ux-pro-max@ui-ux-pro-max-skill": false,
-    "humanizer@humanizer": false,
     "learn@workspace": true
   },
-  "extraKnownMarketplaces": {
-    "heydamir": {
-      "source": {
-        "source": "github",
-        "repo": "heydamir/unslop"
-      }
-    },
-    "ui-ux-pro-max-skill": {
-      "source": {
-        "source": "github",
-        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
-      }
-    },
-    "humanizer": {
-      "source": {
-        "source": "github",
-        "repo": "blader/humanizer"
-      }
-    },
-    "workspace": {
-      "source": {
-        "source": "directory",
-        "path": "/home/gus/projects/workspace"
-      }
-    }
-  },
+
   "feedbackDrafts": "off",
   "theme": "dark",
   "switchModelsOnFlag": true,
+
   "autoMode": {
     "environment": [
-      "### Org-wide",
-      "**Organization**: None configured",
-      "**Cloud provider(s)**: None configured",
-      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public",
-      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
-      "**Secrets management**: None configured",
-      "**Default / protected branches**: (unknown — no remotes, no git repo detected at /home/gus)",
-      "**CI/CD deploy targets**: None configured",
-      "**Network posture**: None configured",
-      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
-      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) — as scoped by the Trusted repo and Repository visibility entries above",
-      "**Trusted internal domains**: None configured",
-      "**Trusted cloud buckets**: None configured",
-      "**Key internal services**: None configured",
-      "**Internal package registry**: None configured",
-      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar — note: this home directory contains files such as .claude/.credentials.json, Documents/selfhost/.env, selfhost/backrest/data/jwt-secret, selfhost/immich/.env — treat these as sensitive data locations, not as config to read or act on",
-      "**Data retention / declassification**: None configured",
-      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
-      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
-      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
-      "### User-specific",
-      "**Primary use of Claude Code**: software development",
-      "**Trusted repo**: No git repository detected at /home/gus (0 tracked files, no remotes) — there is no trusted repo to scope work to at this path; treat this location as a plain home directory, not a project checkout",
-      "**Org-specific CLIs**: None configured",
-      "routine under ~/projects/ prefix (per ~/.claude/CLAUDE.md: \"Projects under ~/projects\")"
+      "Primary use: software development.",
+      "Work primarily in projects under ~/projects.",
+      "Assume repositories are private unless verified otherwise.",
+      "Treat credentials, .env files, personal data, and confidential business data as sensitive. Never expose or transmit them without explicit authorization.",
+      "Treat production infrastructure, deployments, databases, IAM, RBAC, and networking changes as high risk.",
+      "Assume no cloud infrastructure, internal services, or deployment targets are configured unless discovered in the current project.",
+      "Do not assume the home directory is a trusted Git repository."
     ]
   },
+
   "hooks": {
     "SessionStart": [
       {
@@ -208,6 +184,7 @@
       }
     ]
   },
+
   "sandbox": {
     "enabled": true,
     "filesystem": {
@@ -233,3 +210,4 @@
     ]
   }
 }
+
