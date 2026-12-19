@@ -33,6 +33,12 @@
       "Bash(npx playwright:*)",
       "Bash(playwright:*)",
       "mcp__claude-in-chrome"
+    ],
+    "blockReadsOutsideWorkingDirectories": true,
+    "additionalDirectories": [
+      "~/projects",
+      "~/selfhost",
+      "~/.claude"
     ]
   },
   "model": "opus",
@@ -200,6 +206,30 @@
           }
         ]
       }
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "filesystem": {
+      "denyRead": [
+        "~",
+        "/mnt"
+      ],
+      "allowRead": [
+        "~/projects",
+        "~/selfhost",
+        "~/.claude",
+        "~/.local",
+        "~/.cache",
+        "~/.gitconfig",
+        "~/.npm",
+        "~/go",
+        "~/.dotnet",
+        "~/.nuget"
+      ]
+    },
+    "excludedCommands": [
+      "docker *"
     ]
   }
 }
