@@ -58,9 +58,18 @@
       "Bash(playwright:*)",
       "Bash(npm install:*)",
       "Bash(curl:*)",
-      "mcp__claude-in-chrome"
+      "mcp__claude-in-chrome",
+      "Bash(docker run:*)"
     ],
-    "blockReadsOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(~/projects/workspace/settings.json)",
+      "Edit(~/.claude/settings.json)"
+    ],
     "additionalDirectories": [
       "~/projects",
       "~/selfhost",
@@ -195,6 +204,7 @@
 
   "sandbox": {
     "enabled": true,
+    "allowUnsandboxedCommands": false,
     "filesystem": {
       "denyRead": [
         "~",
