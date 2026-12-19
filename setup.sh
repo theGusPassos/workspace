@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Symlink this workspace's config into ~/.claude so Claude Code picks it up.
+# Symlink this workspace's config into ~/.claude and ~/.config/opencode so each tool picks it up.
 # Idempotent: safe to re-run. Backs up any existing real files it would replace.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+OPENCODE_DIR="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
 
 # Memory is scoped to a project path, encoded by replacing each "/" with "-".
 PROJECTS_DIR="$(cd "$REPO/.." && pwd)"
@@ -32,7 +33,7 @@ link() {
   echo "link $dst -> $src"
 }
 
-link "$REPO/CLAUDE.md"     "$CLAUDE_DIR/CLAUDE.md"
+link "$REPO/AGENTS.md"     "$CLAUDE_DIR/CLAUDE.md"
 link "$REPO/settings.json" "$CLAUDE_DIR/settings.json"
 link "$REPO/memory"        "$MEM_TARGET"
 
@@ -46,6 +47,17 @@ done < <(find "$REPO/skills" -name SKILL.md -print0)
 for agent in "$REPO"/agents/*.md; do
   [ -e "$agent" ] || continue
   link "$agent" "$CLAUDE_DIR/agents/$(basename "$agent")"
+done
+
+# OpenCode (opencode.json has its own schema; agents are generated from agents/).
+link "$REPO/AGENTS.md"  "$OPENCODE_DIR/AGENTS.md"
+link "$REPO/opencode.json" "$OPENCODE_DIR/opencode.json"
+
+python3 "$REPO/generate-opencode-agents.py"
+
+for agent in "$REPO"/opencode-agents/*.md; do
+  [ -e "$agent" ] || continue
+  link "$agent" "$OPENCODE_DIR/agents/$(basename "$agent")"
 done
 
 echo "Done."

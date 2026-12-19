@@ -23,7 +23,7 @@
 
 - Choices you make while building go in code and tests, not into the docs. If a choice is mine to make, ask me; don't write it into a file unless I ask.
 - Specs written before building are temporary: once built, cut them to the decisions.
-- My prose (notes, docs, CLAUDE.md): propose changes before rewriting.
+- My prose (notes, docs, AGENTS.md): propose changes before rewriting.
 - Every doc line passes all of these, or it goes:
   - I decided it, or it follows from something I decided. Otherwise ask.
   - An agent would build it wrong without it. Open questions, lists of what the code exposes, and reasons for not using something don't pass.
