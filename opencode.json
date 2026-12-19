@@ -53,11 +53,19 @@
       "docker ps*": "allow",
       "docker logs *": "allow"
     },
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny"
+    },
     "external_directory": {
       "*": "ask",
       "~/projects/*": "allow",
       "~/selfhost/*": "allow",
-      "~/.claude/*": "allow"
+      "~/.claude/*": "allow",
+      "~/.ssh/*": "deny",
+      "~/.gnupg/*": "deny",
+      "~/.aws/*": "deny"
     }
   },
   "provider": {
