@@ -3,7 +3,7 @@
 
 The body is copied verbatim. Only the frontmatter changes: Claude Code's `model`
 aliases (sonnet/opus) aren't valid OpenCode IDs, so they're mapped; `tools`
-becomes `permissions` deny rules; `name` is dropped (OpenCode derives it from the
+becomes `permission` deny rules; `name` is dropped (OpenCode derives it from the
 filename).
 """
 
@@ -43,9 +43,9 @@ def convert(path: Path) -> None:
     if tools and "Skill" not in tools:
         permissions.append("skill")
     if permissions:
-        out.append("permissions:\n")
+        out.append("permission:\n")
         for action in permissions:
-            out.append(f'  - action: {action}\n    resource: "*"\n    effect: deny\n')
+            out.append(f"  {action}: deny\n")
 
     out.append("---\n")
     out.append(body)
