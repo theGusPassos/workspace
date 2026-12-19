@@ -39,5 +39,6 @@
 
 ## Environment
 
-- Arch Linux, bash. Projects under `~/projects`. 
+- Arch Linux, bash. Projects under `~/projects`.
+- Bash: no `cd`, `;` chains or loops; absolute paths, `git -C`, or the Read tool.
 
