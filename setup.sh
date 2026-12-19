@@ -60,4 +60,9 @@ for agent in "$REPO"/opencode-agents/*.md; do
   link "$agent" "$OPENCODE_DIR/agents/$(basename "$agent")"
 done
 
+# opencode rejects unknown keys and then won't start; fail here instead.
+if command -v opencode >/dev/null; then
+  opencode debug config >/dev/null
+fi
+
 echo "Done."
