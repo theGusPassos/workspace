@@ -1,5 +1,12 @@
-
 {
+  "env": {
+    "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1"
+  },
   "permissions": {
     "allow": [
       "Bash(git status:*)",
@@ -10,7 +17,6 @@
       "Bash(git add:*)",
       "Bash(git rev-parse:*)",
       "Bash(git ls-files:*)",
-
       "Bash(rg:*)",
       "Bash(ls:*)",
       "Bash(cat:*)",
@@ -27,27 +33,37 @@
       "Bash(mv:*)",
       "Bash(sed:*)",
       "Bash(awk:*)",
-
-      "Bash(go test:*)",
-      "Bash(go build:*)",
-      "Bash(go vet:*)",
-      "Bash(go fmt:*)",
-
       "Bash(dotnet test:*)",
       "Bash(dotnet build:*)",
       "Bash(dotnet format:*)",
-
       "Bash(npm test:*)",
       "Bash(npm run build:*)",
       "Bash(npm run lint)",
       "Bash(npm run typecheck)",
       "Bash(npm run check)",
       "Bash(npx prettier --check:*)",
-
-      "Bash(~/.claude/skills/ship/gate-check.sh:*)",
-
-      "Bash(docker ps:*)",
-      "Bash(docker logs:*)"
+      "Bash(~/.claude/skills/wrap/gate-check.sh:*)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/projects/**/.env)",
+      "Read(~/projects/**/.env.*)",
+      "Read(~/selfhost/**/.env)",
+      "Read(~/selfhost/**/.env.*)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.claude/history.jsonl)",
+      "Read(~/.claude/projects/**/*.jsonl)",
+      "Read(~/.claude/file-history/**)",
+      "Read(~/.claude/paste-cache/**)",
+      "Edit(~/projects/workspace/settings.json)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Edit(~/projects/workspace/hooks/**)",
+      "Edit(~/projects/workspace/AGENTS.md)"
     ],
     "ask": [
       "Bash(chrome:*)",
@@ -59,59 +75,36 @@
       "Bash(npm install:*)",
       "Bash(curl:*)",
       "mcp__claude-in-chrome",
-      "Bash(docker run:*)"
+      "Bash(docker:*)",
+      "Edit(**/Dockerfile*)",
+      "Edit(**/.dockerignore)",
+      "Edit(**/compose*.yaml)",
+      "Edit(**/docker-compose*.yml)",
+      "Edit(**/docker-compose*.yaml)",
+      "Edit(~/projects/workspace/skills/**)",
+      "Edit(~/projects/workspace/agents/**)",
+      "Edit(~/projects/workspace/plugins/**)",
+      "Edit(~/projects/workspace/.claude-plugin/**)",
+      "Edit(~/projects/workspace/setup.sh)",
+      "Edit(~/projects/workspace/generate-opencode-agents.py)",
+      "Edit(~/projects/workspace/opencode.json)",
+      "Edit(~/projects/workspace/opencode-agents/**)"
     ],
-    "deny": [
-      "Read(~/.ssh/**)",
-      "Read(~/.gnupg/**)",
-      "Read(~/.aws/**)",
-      "Read(**/.env)",
-      "Read(**/.env.*)",
-      "Edit(~/projects/workspace/settings.json)",
-      "Edit(~/.claude/settings.json)"
-    ],
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
     "additionalDirectories": [
       "~/projects",
-      "~/selfhost",
-      "~/.claude"
+      "~/selfhost"
     ]
   },
-
   "model": "opus",
-
-  "statusLine": {
-    "type": "command",
-    "command": "/home/gus/.local/bin/agent-deck -p default usage statusline-wrap -- npx -y ccstatusline@latest"
-  },
-
-  "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true,
-    "learn@workspace": true
-  },
-
-  "feedbackDrafts": "off",
-  "theme": "dark",
-  "switchModelsOnFlag": true,
-
-  "autoMode": {
-    "environment": [
-      "Primary use: software development.",
-      "Work primarily in projects under ~/projects.",
-      "Assume repositories are private unless verified otherwise.",
-      "Treat credentials, .env files, personal data, and confidential business data as sensitive. Never expose or transmit them without explicit authorization.",
-      "Treat production infrastructure, deployments, databases, IAM, RBAC, and networking changes as high risk.",
-      "Assume no cloud infrastructure, internal services, or deployment targets are configured unless discovered in the current project.",
-      "Do not assume the home directory is a trusted Git repository."
-    ]
-  },
-
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "/home/gus/.local/bin/agent-deck hook-handler",
+            "command": "$HOME/.local/bin/agent-deck hook-handler",
             "async": true
           }
         ]
@@ -122,7 +115,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/gus/.local/bin/agent-deck hook-handler"
+            "command": "$HOME/.local/bin/agent-deck hook-handler"
           }
         ]
       }
@@ -132,17 +125,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "AGENTDECK_PRETOOL_SYNC=1 /home/gus/.local/bin/agent-deck hook-handler"
+            "command": "AGENTDECK_PRETOOL_SYNC=1 $HOME/.local/bin/agent-deck hook-handler"
           }
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|Monitor|Read|Grep|Glob|LSP|Write|Edit|NotebookEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$HOME/projects/workspace/hooks/careful/check-careful.sh\"",
-            "timeout": 10
+            "command": "bash \"$HOME/projects/workspace/hooks/home-guard.sh\"",
+            "timeout": 5,
+            "onFailure": "block"
           }
         ]
       }
@@ -152,7 +146,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "AGENTDECK_STOP_SYNC=1 /home/gus/.local/bin/agent-deck hook-handler"
+            "command": "AGENTDECK_STOP_SYNC=1 $HOME/.local/bin/agent-deck hook-handler"
           }
         ]
       }
@@ -162,7 +156,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/gus/.local/bin/agent-deck hook-handler"
+            "command": "$HOME/.local/bin/agent-deck hook-handler"
           }
         ]
       }
@@ -173,7 +167,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/gus/.local/bin/agent-deck hook-handler",
+            "command": "$HOME/.local/bin/agent-deck hook-handler",
             "async": true
           }
         ]
@@ -184,7 +178,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/gus/.local/bin/agent-deck hook-handler",
+            "command": "$HOME/.local/bin/agent-deck hook-handler",
             "async": true
           }
         ]
@@ -195,39 +189,144 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/gus/.local/bin/agent-deck hook-handler"
+            "command": "$HOME/.local/bin/agent-deck hook-handler"
           }
         ]
       }
     ]
   },
-
+  "statusLine": {
+    "type": "command",
+    "command": "/home/gus/.local/bin/agent-deck -p default usage statusline-wrap -- sh -c 'npx -y ccstatusline@2.2.34'"
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true,
+    "learn@workspace": true
+  },
   "sandbox": {
     "enabled": true,
     "allowUnsandboxedCommands": false,
     "filesystem": {
-      "denyRead": [
-        "~",
-        "/mnt"
+      "allowWrite": [
+        "/tmp/android-gus",
+        "~/.android",
+        "/dev/kvm",
+        "~/go/pkg/**",
+        "~/.nuget/packages/**",
+        "~/.npm/**",
+        "~/.gradle/**",
+        "~/.m2/**",
+        "~/.local/share/NuGet/**",
+        "~/.local/share/dotnet/**",
+        "~/.dotnet/toolResolverCache/**",
+        "~/.local/share/godot/**",
+        "~/.config/godot/**",
+        "~/.cache/go-build/**",
+        "~/.cache/gopls/**",
+        "~/.cache/golangci-lint/**",
+        "~/.cache/staticcheck/**",
+        "~/.cache/typescript/**",
+        "~/.cache/node-gyp/**",
+        "~/.cache/ms-playwright/**",
+        "~/.cache/pip/**",
+        "~/.cache/uv/**",
+        "~/.cache/yarn/**",
+        "~/.cache/godot/**"
+      ],
+      "denyWrite": [
+        "~/projects/workspace/skills",
+        "~/projects/workspace/agents",
+        "~/projects/workspace/plugins",
+        "~/projects/workspace/.claude-plugin",
+        "~/projects/workspace/setup.sh",
+        "~/projects/workspace/generate-opencode-agents.py",
+        "~/projects/workspace/opencode.json",
+        "~/projects/workspace/opencode-agents"
       ],
       "allowRead": [
-        "~/projects",
-        "~/selfhost",
-        "~/.claude",
-        "~/.local",
-        "~/.cache",
-        "~/.gitconfig",
+        "~/.local/bin",
+        "~/.local/share/uv",
+        "~/.local/share/NuGet",
+        "~/.local/share/dotnet",
+        "~/.local/share/godot",
+        "~/.config/godot",
         "~/.npm",
         "~/go",
         "~/.dotnet",
         "~/.nuget",
-        "~/Android", 
-        "~/.android"
+        "~/.gradle",
+        "~/.m2",
+        "~/Android",
+        "~/.android",
+        "~/.cache/go-build",
+        "~/.cache/gopls",
+        "~/.cache/goimports",
+        "~/.cache/golangci-lint",
+        "~/.cache/staticcheck",
+        "~/.cache/typescript",
+        "~/.cache/node-gyp",
+        "~/.cache/ms-playwright",
+        "~/.cache/google-chrome-for-testing-headless",
+        "~/.cache/pip",
+        "~/.cache/uv",
+        "~/.cache/yarn",
+        "~/.cache/tree-sitter",
+        "~/.cache/godot",
+        "~/.cache/jdtls",
+        "~/.cache/clojure-lsp",
+        "~/.cache/dotslash",
+        "~/.cache/JNA"
       ]
     },
     "excludedCommands": [
       "docker *"
     ]
+  },
+  "feedbackDrafts": "off",
+  "theme": "dark",
+  "switchModelsOnFlag": true,
+  "autoMode": {
+    "environment": [
+      "Primary use: software development.",
+      "Work primarily in projects under ~/projects.",
+      "Assume repositories are private unless verified otherwise.",
+      "Treat credentials, .env files, personal data, and confidential business data as sensitive. Never expose or transmit them without explicit authorization.",
+      "Treat production infrastructure, deployments, databases, IAM, RBAC, and networking changes as high risk.",
+      "Assume no cloud infrastructure, internal services, or deployment targets are configured unless discovered in the current project.",
+      "Do not assume the home directory is a trusted Git repository."
+    ],
+    "classifyAllShell": true
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
   }
 }
-
