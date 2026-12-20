@@ -47,4 +47,4 @@ Once QA passes, and only if `Seams` in `implementation.md` isn't `none`: spawn t
 ## 6. User check
 Set `waiting_approval`: show the user each step with its evidence from the evaluator's reply, screenshots opened as `## Validate` says (default: list the paths), and each `extra` and `review` issue by id. Leave the app running so the user can try it. QA passing isn't done; the user's OK is.
 - Not OK, or an `extra` or `review` issue to fix → add or re-source it as `source` `user`, the user's words as `finding`; back to 3.
-- OK → stop the app, commit via ship, delete `changes/<name>/`.
+- OK → stop the app, commit via wrap, delete `changes/<name>/`.

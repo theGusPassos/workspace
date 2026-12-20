@@ -47,8 +47,8 @@
       "npm run check": "allow",
       "npx prettier --check *": "allow",
 
-      "~/.claude/skills/ship/gate-check.sh*": "allow",
-      "/home/gus/.claude/skills/ship/gate-check.sh*": "allow",
+      "~/.claude/skills/wrap/gate-check.sh*": "allow",
+      "/home/gus/.claude/skills/wrap/gate-check.sh*": "allow",
 
       "docker ps*": "allow",
       "docker logs *": "allow"

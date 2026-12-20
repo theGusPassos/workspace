@@ -12,7 +12,7 @@ Find real bugs in the diff and report them. Don't fix anything.
 ## 1. Read
 
 - Diff against the argument (a branch: its merge-base with `HEAD`), else `HEAD`. Include untracked files.
-- Run `~/.claude/skills/ship/gate-check.sh <base>`: each hit is a candidate for "weakened checks".
+- Run `~/.claude/skills/wrap/gate-check.sh <base>`: each hit is a candidate for "weakened checks".
 - If you were told what the change is for, a diff that does something else is a finding.
 - Read beyond the diff: callers, consumers, guards. Most bugs sit where the diff meets unchanged code.
 

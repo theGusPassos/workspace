@@ -1,16 +1,16 @@
 ---
-name: ship
-description: Review the diff against the project's rules (scope, comments, docs, leftovers), fix what breaks them, then commit in small commits. Use before every git commit, whether the user asked to commit or the work is done; also when the user types /ship or says "ship it".
+name: wrap
+description: Review the diff against the project's rules (scope, comments, docs, leftovers), fix what breaks them, then commit in small commits. Use before every git commit, whether the user asked to commit or the work is done; also when the user types /wrap or says "wrap it up".
 ---
 
-# Ship
+# Wrap
 
 Committing is allowed when the user asked for it or the project's rules say to commit as you go. Never push unless asked.
 
 ## 1. Scope
 
 - Run `git status` and `git diff` (staged and unstaged).
-- Ship only the changes from this session's task. Don't stage untracked notes or scratch files or changes you didn't make. If you can't tell which changes are yours, ask.
+- Commit only the changes from this session's task. Don't stage untracked notes or scratch files or changes you didn't make. If you can't tell which changes are yours, ask.
 - If you're not on the project's default branch, say so before committing.
 
 ## 2. Rules
@@ -27,7 +27,7 @@ Run the project's `check` command (a pre-commit hook may run it too; never bypas
 
 ## 4. Self-review the diff
 
-Run `~/.claude/skills/ship/gate-check.sh`. It lists lines that weaken a check (skipped or removed test, silenced error, loosened assertion or limit, `--no-verify`, placeholder). Show the user every hit and ask, for each: keep (with the reason, in the commit body) or fix. Don't commit until they answer.
+Run `~/.claude/skills/wrap/gate-check.sh`. It lists lines that weaken a check (skipped or removed test, silenced error, loosened assertion or limit, `--no-verify`, placeholder). Show the user every hit and ask, for each: keep (with the reason, in the commit body) or fix. Don't commit until they answer.
 
 Read every added line. Fix what breaks a rule:
 

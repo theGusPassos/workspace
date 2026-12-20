@@ -18,7 +18,7 @@ argument-hint: "[step, or project name for a new project]"
 1. Teach first: the step's why, and what a good result looks like, in a few lines.
 2. Ask how: do it, do it together, or the user does it and you check.
 3. Work from the step's section below. Stay within the step; note anything for another step instead of doing it.
-4. Check its Done when; tick it only when every part holds. Commit via ship if you made changes.
+4. Check its Done when; tick it only when every part holds. Commit via wrap if you made changes.
 
 ## SETUP.md
 

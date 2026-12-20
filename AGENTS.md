@@ -8,7 +8,7 @@
 - Non-trivial change: read the code, propose a plan citing the docs and decisions it follows, wait for OK. If it's a small change you can check by looking, suggest `/tweak`; if it's logic or a bug worth separate QA, suggest `/change`. Never run either unasked.
 - Before any edit, say in one line what changes and what stays (e.g. "Removing the calorie bands; pinned panels stay"). Unsure where the line is: ask.
 - Asked to run, review or explain: don't edit code. If it needs a change to work, ask first.
-- Before any commit: use the ship skill. Writing and reviewing are different passes; rules slip while writing.
+- Before any commit: use the wrap skill. Writing and reviewing are different passes; rules slip while writing.
 - Before saying "done": run the project's check command and show the result. If there's no way to verify, say so — don't claim it works.
 - Long answers with multiple items: one item at a time, or write to a file.
 - When I correct you, append `- <date> · <project> · <what went wrong>` to `~/projects/workspace/corrections.md` and tell me in one line ("Logged correction: …"). Don't fix the harness then; `/retro` batches fixes so one-offs don't become rules.
