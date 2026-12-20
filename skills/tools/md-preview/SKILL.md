@@ -7,7 +7,7 @@ argument-hint: "[directory, default: current project] [port, default: 8765]"
 
 # Markdown preview
 
-Script: `~/.claude/skills/md-preview/mdserve.py` (Python 3 stdlib only; rendering libs load from CDNs in the browser).
+Script: `~/.claude/skills/md-preview/mdserve.py` (Python 3 stdlib only; rendering libs served from `vendor/`).
 
 1. Directory = first argument, else the current working directory. Port = second argument, else 8765.
 2. If something already answers on the port (`curl -s -o /dev/null -w '%{http_code}' localhost:PORT/`), check whether it's this server for the same directory; if not, pick the next free port.
