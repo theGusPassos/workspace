@@ -6,7 +6,6 @@ My personal coding-agent configuration (Claude Code + OpenCode), version-control
 
 - `AGENTS.md` — global instructions (who I am, environment, how I like agents to work); linked as `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`
 - `settings.json` — Claude Code settings + permission allowlist
-- `memory/` — persistent memory facts (`MEMORY.md` is the index)
 - `skills/` — custom skills, grouped by domain (e.g. `engineering/spec-interview`)
 - `agents/` — subagents, one file per agent (e.g. `evaluator.md`); the single source for both tools
 - `generate-opencode-agents.py` — derives `opencode-agents/` from `agents/`
@@ -30,7 +29,7 @@ git clone <this-repo> ~/projects/workspace
 ~/projects/workspace/setup.sh
 ```
 
-`setup.sh` symlinks `AGENTS.md` (as `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`), `settings.json`, `memory/`, each skill in `skills/` and each agent in `agents/` into `~/.claude`,
+`setup.sh` symlinks `AGENTS.md` (as `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`), `settings.json`, each skill in `skills/` and each agent in `agents/` into `~/.claude`,
 then generates `opencode-agents/` and symlinks `opencode.json` and those agents into `~/.config/opencode/`.
 It's idempotent (safe to re-run) and backs up any existing real files it would
-replace. The memory target path is derived from the repo's parent directory.
+replace.

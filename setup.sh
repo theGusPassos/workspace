@@ -7,11 +7,6 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 OPENCODE_DIR="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
 
-# Memory is scoped to a project path, encoded by replacing each "/" with "-".
-PROJECTS_DIR="$(cd "$REPO/.." && pwd)"
-MEM_SCOPE="${PROJECTS_DIR//\//-}"
-MEM_TARGET="$CLAUDE_DIR/projects/$MEM_SCOPE/memory"
-
 link() {
   local src="$1" dst="$2"
   mkdir -p "$(dirname "$dst")"
@@ -35,7 +30,6 @@ link() {
 
 link "$REPO/AGENTS.md"     "$CLAUDE_DIR/CLAUDE.md"
 link "$REPO/settings.json" "$CLAUDE_DIR/settings.json"
-link "$REPO/memory"        "$MEM_TARGET"
 
 # Skills are linked one by one: ~/.claude/skills may hold other (synced) skills.
 # Flat: Claude Code only finds skills/<name>/SKILL.md, so the domain folders stay in the repo.
