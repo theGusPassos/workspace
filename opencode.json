@@ -28,13 +28,7 @@
       "touch *": "allow",
       "cp *": "allow",
       "mv *": "allow",
-      "sed *": "allow",
-      "awk *": "allow",
-
-      "go test*": "allow",
-      "go build*": "allow",
-      "go vet*": "allow",
-      "go fmt*": "allow",
+      "sed -n *": "allow",
 
       "dotnet test*": "allow",
       "dotnet build*": "allow",
@@ -50,24 +44,64 @@
       "~/.claude/skills/wrap/gate-check.sh*": "allow",
       "/home/gus/.claude/skills/wrap/gate-check.sh*": "allow",
 
-      "docker ps*": "allow",
-      "docker logs *": "allow"
+      "find *-exec*": "ask",
+      "find *-ok*": "ask",
+      "find *-delete*": "ask",
+      "find *-fprint*": "ask",
+      "find *-fls*": "ask"
     },
     "read": {
       "*": "allow",
       "*.env": "deny",
-      "*.env.*": "deny"
+      "*.env.*": "deny",
+      "~/.ssh/*": "deny",
+      "~/.gnupg/*": "deny",
+      "~/.aws/*": "deny",
+      "~/.claude/.credentials.json": "deny",
+      "~/.claude/history.jsonl": "deny",
+      "~/.claude/projects/*": "deny",
+      "~/.claude/file-history/*": "deny",
+      "~/.claude/paste-cache/*": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "*Dockerfile*": "ask",
+      "*.dockerignore": "ask",
+      "*compose*.yaml": "ask",
+      "*docker-compose*.yml": "ask",
+      "AGENTS.md": "ask",
+      "settings.json": "ask",
+      "opencode.json": "ask",
+      "~/projects/workspace/skills/*": "ask",
+      "~/projects/workspace/agents/*": "ask",
+      "~/projects/workspace/plugins/*": "ask",
+      "~/projects/workspace/.claude-plugin/*": "ask",
+      "~/projects/workspace/setup.sh": "ask",
+      "~/projects/workspace/generate-opencode-agents.py": "ask",
+      "~/projects/workspace/opencode-agents/*": "ask",
+      "~/projects/workspace/settings.json": "deny",
+      "~/projects/workspace/opencode.json": "deny",
+      "~/projects/workspace/AGENTS.md": "deny",
+      "~/projects/workspace/hooks/*": "deny",
+      "~/.claude/settings.json": "deny",
+      "~/.claude/settings.local.json": "deny",
+      "~/.config/opencode/*": "deny"
     },
     "external_directory": {
       "*": "ask",
       "~/projects/*": "allow",
       "~/selfhost/*": "allow",
-      "~/.claude/*": "allow",
       "~/.ssh/*": "deny",
       "~/.gnupg/*": "deny",
-      "~/.aws/*": "deny"
+      "~/.aws/*": "deny",
+      "~/.claude/.credentials.json": "deny",
+      "~/.claude/history.jsonl": "deny",
+      "~/.claude/projects/*": "deny",
+      "~/.claude/file-history/*": "deny",
+      "~/.claude/paste-cache/*": "deny"
     }
   },
+  "share": "disabled",
   "provider": {
     "ollama": {
       "name": "Ollama",
