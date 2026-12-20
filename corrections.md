@@ -46,3 +46,11 @@ Logged when the user corrects Claude. `/retro` reads this, fixes repeats, and re
 - 2026-12-17 · workout-app · Built staging (download aside, swap) for the interrupted Replace this phone; user expected a simple 'mid-update, server unreachable, what now?' screen on reopen. I steered from the page to staging without making clear the page would be gone.
 - 2026-12-19 · yata · change 1 cut the hours view and List/Hours switch from Home without making clear the app would look nothing like the design; QA checked steps, not design fidelity
 - 2026-12-19 · yata · Kept driving the emulator to validate the Today UI when the user wanted to test it themselves
+- 2026-12-20 · selfhost · Claimed Docker bypasses ufw and proposed host networking without checking; Docker is rootless (rootlesskit listens on host, ufw applies)
+- 2026-12-20 · selfhost · Said my commands ran inside the Claude Code sandbox without checking it was active; socat is missing, so nothing was sandboxed.
+- 2026-12-20 · selfhost · Quoted Raspberry Pi kit prices from a search summary without checking the store page; real price was ~3x higher.
+- 2026-12-20 · dotfiles · Kept stacking KWin scripts/reloads to auto-place windows instead of the simple manual route; reconfigure spawned duplicate Krohnkite instances and broke tiling
+- 2026-12-20 · dotfiles · Assumed 'do that' meant copying the reference rice's layout; user only wanted floating windows instead of tiled
+- 2026-12-20 · dotfiles · Called the float change done while the desktop still looked messy, and didn't tell the user where the screenshot was
+- 2026-12-20 · yata · Called the careful hook 'the only guard' in auto mode without checking docs; the auto mode classifier already blocks destructive git/rm
+- 2026-12-20 · yata · Wrote the read-allowlist hook after an ambiguous reply; user hadn't said yes to implementing
